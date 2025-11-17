@@ -7,15 +7,15 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class ProductsPage extends BasePage {
-	public ProductsPage(WebDriver driver) { 
+	public ProductsPage(WebDriver driver) {
 		super(driver);
 		// TODO Auto-generated constructor stub
 	}
 
 	private String ProductName;
-	
+
 	//  ************** Locators**************
-	
+
 	@FindBy(xpath = "//input[contains(@placeholder,'Search Product')]")
 	private WebElement searchProductField;
 
@@ -23,43 +23,43 @@ public class ProductsPage extends BasePage {
 	private WebElement submitSearchButton;
 
 	@FindBy(xpath = "//div[contains(@class,'productinfo text-center')]//child::p")
-	private List<WebElement> ProductNameList; 
-	
+	private List<WebElement> ProductNameList;
+
 	@FindBy(xpath = "//div[contains(@class,'productinfo text-center')]//child::h2")
-	private List<WebElement> ProductPriceList; 
-	
+	private List<WebElement> ProductPriceList;
+
 	@FindBy(xpath = "(//i[@class='fa fa-shopping-cart'])[2]")
-	private WebElement addToCartLink; 
-	
+	private WebElement addToCartLink;
+
 	@FindBy(xpath = "//u[normalize-space(text())='View Cart']")
-	private WebElement viewCartLink; 
-	
+	private WebElement viewCartLink;
+
 	// ************** Actions**************
 	    public void clickSearchButton() {
 	    submitSearchButton.click();
 	}
-	
+
 	    public void enterProductInSearchBox(String productName) {
-	    searchProductField.clear(); 
+	    searchProductField.clear();
 	    searchProductField.sendKeys(productName);
-	    ProductName=productName; 
-	} 
+	    ProductName=productName;
+	}
 
    //Verify searched product appears in the product results list.
-	public boolean isSearchedProductDisplayed() { 
-        waitForVisibility(ProductNameList.get(0));  
+	public boolean isSearchedProductDisplayed() {
+        waitForVisibility(ProductNameList.get(0));
         for (WebElement product : ProductNameList) {
             String text = product.getText().toLowerCase();
             if (text.contains(ProductName.toLowerCase())) {
                 return true;
             }
-        } 
+        }
         return false;
-    }	
-	
+    }
+
 	   // Returns  productName before adding it to the cart.
 	    public String getProductNameBeforeAddToCart(int productNameNumber ) {
-	    waitForVisibility(ProductNameList.get(productNameNumber)); 
+	    waitForVisibility(ProductNameList.get(productNameNumber));
 	    String text =ProductNameList.get(productNameNumber).getText().trim();
 	    return text;
 	}
@@ -69,7 +69,7 @@ public class ProductsPage extends BasePage {
 		   waitForVisibility(ProductPriceList.get( productPriceNumber));
 		   String text= ProductPriceList.get( productPriceNumber).getText().trim();
 		   return text;
-	} 
+	}
 
     //to click on add to cart button
     public void clickAddToCart() {

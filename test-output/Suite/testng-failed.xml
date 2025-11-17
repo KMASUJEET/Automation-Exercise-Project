@@ -8,6 +8,13 @@
     <parameter name="os" value="windows"/>
     <parameter name="browser" value="chrome"/>
     <classes>
+      <class name="TestCases.TC01_VerifySearchResultsAppear">
+        <methods>
+          <include name="TeardownBrowser"/>
+          <include name="LaunchBrowser"/>
+          <include name="verifyResultsAppear"/>
+        </methods>
+      </class> <!-- TestCases.TC01_VerifySearchResultsAppear -->
       <class name="TestCases.TC02_VerifyCartReflectsCorrectItemAndTotal">
         <methods>
           <include name="TeardownBrowser"/>

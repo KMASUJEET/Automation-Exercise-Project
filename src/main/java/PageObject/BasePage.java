@@ -13,8 +13,8 @@ public class BasePage {
 	public WebDriver driver;
 	public BasePage (WebDriver driver){
 		this.driver=driver;
-		this.wait = new WebDriverWait(driver, Duration.ofSeconds(10)); 
-		PageFactory.initElements(driver, this); 
+		this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+		PageFactory.initElements(driver, this);
 		}
 	   protected void waitForVisibility(WebElement element) {
 	        wait.until(ExpectedConditions.visibilityOf(element));
@@ -23,4 +23,4 @@ public class BasePage {
 	    protected void waitForClickable(WebElement element) {
 	        wait.until(ExpectedConditions.elementToBeClickable(element));
 	    }
-	} 
+	}

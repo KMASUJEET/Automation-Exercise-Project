@@ -10,7 +10,7 @@ import TestBase.CommonClass;
 public class TC01_VerifySearchResultsAppear extends CommonClass {
 
     @Test(priority = 0, description = "Verify that valid product search displays correct results")
-    public void verifyResultsAppear() {  
+    public void verifyResultsAppear() {
 
         logger.info("===== Starting Test: TC01_ValidSearchResultsAppear =====");
 
@@ -24,11 +24,11 @@ public class TC01_VerifySearchResultsAppear extends CommonClass {
         String expectedProduct = P.getProperty("ProductName");
         productsPage.enterProductInSearchBox(expectedProduct);
         productsPage.clickSearchButton();
- 
+
         logger.info("Validating search results...");
         Assert.assertTrue(productsPage.isSearchedProductDisplayed(),
                 "No searched products present!" );
-        
+
         logger.info("===== Finished Test: TC01_ValidSearchResultsAppear =====");
     }
 }

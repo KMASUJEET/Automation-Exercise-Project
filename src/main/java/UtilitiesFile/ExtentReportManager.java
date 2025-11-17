@@ -1,7 +1,6 @@
 package UtilitiesFile;
 
 import java.awt.Desktop;
-
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
@@ -16,7 +15,7 @@ import org.testng.ITestResult;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
-import com.aventstack.extentreports.Status; 
+import com.aventstack.extentreports.Status;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.aventstack.extentreports.reporter.configuration.Theme;
 
@@ -25,14 +24,15 @@ public class ExtentReportManager implements ITestListener {
 	// UI of the report
 	public ExtentSparkReporter SparkReporter;
 	// Populate common information on the report
-	public ExtentReports extent; 
+	public ExtentReports extent;
 	// Creating test case entries and update
-	public ExtentTest test; 
+	public ExtentTest test;
 	String repName;
 	Properties P;
 
+	@Override
 	public void onStart(ITestContext testContext) {
-		
+
 		// Load properties file
 		try {
 			FileReader file = new FileReader(".//src//main//java//Config.Properties");
@@ -55,10 +55,10 @@ public class ExtentReportManager implements ITestListener {
 		extent.attachReporter(SparkReporter);
 
 		// Setting System Information
-		
+
 		extent.setSystemInfo("Module", "Product Serch");
 		extent.setSystemInfo("Sub Module", "Add to Cart");
-	
+
 		// Fetch OS and Browser from test context
 		String os = testContext.getCurrentXmlTest().getParameter("os");
 		extent.setSystemInfo("Operating System", os);
@@ -70,19 +70,21 @@ public class ExtentReportManager implements ITestListener {
 		if (!includedGroups.isEmpty()) {
 			extent.setSystemInfo("Groups", includedGroups.toString());
 		}
-		
+
 		// Fetch execution_env and sdet_name from properties file
 		extent.setSystemInfo("Execution Environment", P.getProperty("ExecutionEnvironment"));
 		extent.setSystemInfo("SDET Name", P.getProperty("ExecutedBy"));
 		extent.setSystemInfo("PROJECT", P.getProperty("ProjectName"));
 	}
 
+	@Override
 	public void onTestSuccess(ITestResult result) {
 		test = extent.createTest(result.getTestClass().getName());
 		test.assignCategory(result.getMethod().getGroups());
 		test.log(Status.PASS, result.getName() + " got Successfully Executed");
 	}
 
+	@Override
 	public void onTestFailure(ITestResult result) {
 		test = extent.createTest(result.getTestClass().getName());
 		test.assignCategory(result.getMethod().getGroups());
@@ -97,6 +99,7 @@ public class ExtentReportManager implements ITestListener {
 		}
 	}
 
+	@Override
 	public void onTestSkipped(ITestResult result) {
 		test = extent.createTest(result.getClass().getName());
 		test.assignCategory(result.getMethod().getGroups());
@@ -104,6 +107,7 @@ public class ExtentReportManager implements ITestListener {
 		test.log(Status.SKIP, result.getThrowable().getMessage());
 	}
 
+	@Override
 	public void onFinish(ITestContext testcontext) {
 		extent.flush();
 		String pathOfExtentReport = System.getProperty("user.dir") + "\\AutomationExercise-reports\\" + repName;

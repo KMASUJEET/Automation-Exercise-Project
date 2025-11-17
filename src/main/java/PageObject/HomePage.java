@@ -4,14 +4,14 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-public class HomePage extends BasePage { 
+public class HomePage extends BasePage {
 
 	public  HomePage(WebDriver driver) {
 		// TODO Auto-generated constructor stub
-		super(driver); 
+		super(driver);
 	}
 	//  ************** Locators**************
-	
+
 	@FindBy(xpath = "//a[normalize-space(text())='Home']")
 	private WebElement homeLink;
 
@@ -30,7 +30,7 @@ public class HomePage extends BasePage {
         productsLink.click();
     }
 
-  		
+
 }
 
 

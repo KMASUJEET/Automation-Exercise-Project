@@ -13,7 +13,7 @@ import TestBase.CommonClass;
 public class TC02_VerifyCartReflectsCorrectItemAndTotal extends CommonClass  {
 
     @Test(priority = 0, description = "Verify that Cart Reflects Correct Item And Total")
-    public void VerifyCartReflectsCorrectItemAndTotal() { 
+    public void VerifyCartReflectsCorrectItemAndTotal() {
 
         logger.info("===== Starting Test: C02_VerifyCartReflectsCorrectItemAndTotal=====");
 
@@ -23,11 +23,11 @@ public class TC02_VerifyCartReflectsCorrectItemAndTotal extends CommonClass  {
         HomePage homePage = new HomePage(driver);
         homePage.clickHome();
         homePage.clickProducts();
-        
+
         logger.info("Opening Product Page...");
-        String productNumber = P.getProperty("ProductIndex").trim(); 
-        int productValue = Integer.parseInt(productNumber);             
-      
+        String productNumber = P.getProperty("ProductIndex").trim();
+        int productValue = Integer.parseInt(productNumber);
+
         ProductsPage productsPage = new ProductsPage(driver);
         String productNameBeforeAddingCart = productsPage.getProductNameBeforeAddToCart(productValue);
         String productpriceBeforeAddingCart = productsPage.getProductPriceBeforeAddToCart(productValue);
@@ -36,15 +36,15 @@ public class TC02_VerifyCartReflectsCorrectItemAndTotal extends CommonClass  {
         js.executeScript("window.scrollBy(0, 500);");
         logger.info("dynamic xpath execute...");
         driver.findElement(By.xpath("//a[@href='/product_details/"+(productValue+1)+"']")).click();
-     
+
         productsPage.clickAddToCart();
         productsPage.clickViewCart();
-        
-        logger.info("Opening Cart Page..."); 
-        CartPage cartPage = new CartPage(driver); 
+
+        logger.info("Opening Cart Page...");
+        CartPage cartPage = new CartPage(driver);
         String ProductNameAfterAddToCart = cartPage.getProductNameAfterAddToCart();
         String ProductPriceAfterAddToCart = cartPage.getProductPriceAfterAddToCart();
-       
+
         logger.info("Validate product name and price...");
         sa.assertEquals(productNameBeforeAddingCart, ProductNameAfterAddToCart, "name mismatch");
         sa.assertEquals(productpriceBeforeAddingCart, ProductPriceAfterAddToCart, "price mismatch");
